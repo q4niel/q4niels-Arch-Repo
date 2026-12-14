@@ -24,6 +24,6 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           git push --prune \
-            "https://oauth2:${GITLAB_TOKEN}@gitlab.com/q4niel/Arch-Repo.git" \
+            "https://oauth2:${GITLAB_TOKEN}@gitlab.com/q4niel/q4niels-Arch-Repo.git" \
             '+refs/remotes/origin/*:refs/heads/*' \
             '+refs/tags/*:refs/tags/*'
