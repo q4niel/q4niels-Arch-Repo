@@ -4,6 +4,9 @@
 !.github/workflows/
 !.github/workflows/gitlab_mirror.yml
 
+!Arch-Repo.db
+!Arch-Repo.files
 !.gitignore
 !LICENSE
 !readme.md
+!*.pkg.tar.zst
