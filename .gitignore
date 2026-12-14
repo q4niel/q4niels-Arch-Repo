@@ -1,0 +1,9 @@
+*
+
+!.github/
+!.github/workflows/
+!.github/workflows/gitlab_mirror.yml
+
+!.gitignore
+!LICENSE
+!readme.md
