@@ -4,13 +4,11 @@
 !.github/workflows/
 !.github/workflows/gitlab_mirror.yml
 
-!pkgs/
-!pkgs/**/*
+!x86_64/
+!x86_64/**/*
 
 !.gitignore
 !cfg.toml
 !LICENSE
-!q4niels-Arch-Repo.db
-!q4niels-Arch-Repo.files
 !readme.md
 !update.py

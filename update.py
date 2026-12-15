@@ -18,14 +18,10 @@ def main() -> None:
         repoName = data["repo_name"]
         pkgs = data["pkgs"]
 
-    rmDB = lambda x : os.remove(f"{repoName}.{x}")
-    rmDB("db")
-    rmDB("files")
+    os.chdir(f"{os.getcwd()}/x86_64")
 
-    shutil.rmtree("pkgs")
-
-    os.mkdir("pkgs")
-    os.chdir(f"{os.getcwd()}/pkgs")
+    remove(f"{repoName}.db")
+    remove(f"{repoName}.files")
 
     for pkg in pkgs:
         subprocess.run ([
@@ -35,33 +31,41 @@ def main() -> None:
             pkg
         ])
 
-        subprocess.run(["makepkg"])
+        subprocess.run(["makepkg", "-f"])
 
         for path in pathlib.Path("./").iterdir():
             if path.suffix == ".zst": continue
+            remove(str(path))
 
-            if path.is_file():
-                os.remove(path)
-            else:
-                shutil.rmtree(path)
+    for path in pathlib.Path(os.getcwd()).iterdir():
+        if path.suffix != ".zst": continue
 
-    for path in pathlib.Path("./").iterdir():
         subprocess.run ([
             "repo-add",
             f"{repoName}.db.tar.gz",
             path
         ])
 
-    rmDB("db")
-    rmDB("files")
+    remove(f"{repoName}.db")
+    remove(f"{repoName}.files")
 
-    # renameDB = lambda x : os.rename (
-    #     f"{repoName}.{x}.tar.gz",
-    #     f"{repoName}.{x}"
-    # )
-    # renameDB("db")
-    # renameDB("files")
+    renameDB = lambda x : os.rename (
+        f"{repoName}.{x}.tar.gz",
+        f"{repoName}.{x}"
+    )
+    renameDB("db")
+    renameDB("files")
 
     return#main
+
+def remove(path: str) -> None:
+    if not os.path.exists(path): return
+
+    if os.path.isdir(path):
+        shutil.rmtree(path)
+    else:
+        os.remove(path)
+
+    return#remove
 
 if __name__ == "__main__": main()
