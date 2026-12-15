@@ -1,0 +1,4 @@
+repo_name = "q4niels-Arch-Repo"
+pkgs = [
+    "https://raw.githubusercontent.com/q4niel/maxwall/main/PKGBUILD"
+]
