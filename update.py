@@ -46,8 +46,12 @@ def main() -> None:
             path
         ])
 
-    remove(f"{repoName}.db")
-    remove(f"{repoName}.files")
+    for ext in [
+        ".db",
+        ".files",
+        ".db.tar.gz.old",
+        ".files.tar.gz.old"
+    ]: remove(f"{repoName}{ext}")
 
     renameDB = lambda x : os.rename (
         f"{repoName}.{x}.tar.gz",
