@@ -23,6 +23,12 @@ def main() -> None:
     remove(f"{repoName}.db")
     remove(f"{repoName}.files")
 
+    preArchived: list[str] = []
+    for path in pathlib.Path(os.getcwd()).iterdir():
+        if path.suffix != ".zst": continue
+        preArchived.append(path.name)
+        shutil.move(path, "archive")
+
     for pkg in pkgs:
         subprocess.run ([
             "wget",
@@ -34,7 +40,11 @@ def main() -> None:
         subprocess.run(["makepkg", "-f"])
 
         for path in pathlib.Path("./").iterdir():
-            if path.suffix == ".zst": continue
+            if (
+                path.suffix == ".zst"
+            or path.name == "archive"
+            ): continue
+
             remove(str(path))
 
     for path in pathlib.Path(os.getcwd()).iterdir():
@@ -45,6 +55,10 @@ def main() -> None:
             f"{repoName}.db.tar.gz",
             path
         ])
+
+        if path.name not in preArchived: continue
+        preArchived.remove(path.name)
+        remove(f"archive/{path.name}")
 
     for ext in [
         ".db",
