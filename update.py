@@ -45,7 +45,10 @@ def main() -> None:
             else:
                 shutil.rmtree(path)
 
-    for path in pathlib.Path("./").iterdir():
+    os.chdir(f"{pathlib.Path(__file__).parent}")
+    print(os.getcwd())
+    for path in pathlib.Path("pkgs").iterdir():
+        print(path)
         subprocess.run ([
             "repo-add",
             f"{repoName}.db.tar.gz",
@@ -55,12 +58,12 @@ def main() -> None:
     rmDB("db")
     rmDB("files")
 
-    mvDB = lambda x : shutil.move (
+    renameDB = lambda x : os.rename (
         f"{repoName}.{x}.tar.gz",
-        f"../{repoName}.{x}"
+        f"{repoName}.{x}"
     )
-    mvDB("db")
-    mvDB("files")
+    renameDB("db")
+    renameDB("files")
 
     return#main
 
